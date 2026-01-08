@@ -1,0 +1,13 @@
+name: Wake Render Server
+
+on:
+  schedule:
+    - cron: '30 0 * * *'  # 6:00 AM IST (UTC+5:30)
+  workflow_dispatch:
+
+jobs:
+  wakeup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call Render API
+        run: curl https://ai-python-server-w0ya.onrender.com/
